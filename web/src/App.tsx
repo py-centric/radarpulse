@@ -246,6 +246,23 @@ export function App() {
     }
   }, []);
 
+  const [calmMode, setCalmMode] = useState<boolean>(() => {
+    try {
+      return window.localStorage.getItem("pycentric_calm_mode") === "true";
+    } catch {
+      return false;
+    }
+  });
+
+  useEffect(() => {
+    document.documentElement.dataset.calm = calmMode ? "true" : "false";
+    try {
+      window.localStorage.setItem("pycentric_calm_mode", String(calmMode));
+    } catch {
+      // Ignore storage errors
+    }
+  }, [calmMode]);
+
   const themeLabel =
     theme === "obsidian" ? "Obsidian" : theme === "ivory" ? "Ivory" : "High-Contrast";
 
@@ -382,6 +399,16 @@ export function App() {
                 ))}
               </select>
             </div>
+
+            <button
+              type="button"
+              className="btn btn-sm"
+              onClick={() => setCalmMode((prev) => !prev)}
+              aria-pressed={calmMode}
+              title="Calm Mode (reduce motion & saturate)"
+            >
+              {calmMode ? "Calm: On" : "Calm"}
+            </button>
 
             <button type="button" className="btn btn-sm" onClick={cycleTheme} aria-label="Switch Theme">
               Theme: {themeLabel}
