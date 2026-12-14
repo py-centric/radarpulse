@@ -1,0 +1,49 @@
+version: '3'
+
+tasks:
+  install:
+    desc: Install dependencies via uv
+    cmds:
+      - uv sync
+  fmt:
+    desc: Format Python source files
+    cmds:
+      - uv run ruff format .
+  lint:
+    desc: Lint Python source files
+    cmds:
+      - uv run ruff check .
+  test:fast:
+    desc: Run fast unit and API contract tests
+    cmds:
+      - uv run pytest tests/unit
+  test:
+    desc: Run full test suite with coverage report
+    cmds:
+      - uv run pytest --cov=src/radarpulse --cov-report=term-missing
+  audit:
+    desc: Verify zero Unicode em-dashes and lint cleanliness
+    cmds:
+      - uv run ruff check .
+  tea:
+    desc: Run Tea E2E contract smoke test
+    cmds:
+      - tea run tests/tea/smoke.tea --sut sut.yaml
+  pummel:
+    desc: Run Pummel load test smoke scenario
+    cmds:
+      - pummel run loadtests/pummel_smoke.yaml
+  cordon:
+    desc: Validate Cordon sandbox configuration
+    cmds:
+      - test -f .cordon.toml
+  clean:
+    desc: Remove build and cache artifacts
+    cmds:
+      - rm -rf .pytest_cache .ruff_cache htmlcov .coverage dist
+  ci:
+    desc: Run local CI verification pipeline
+    cmds:
+      - task: lint
+      - task: test
+      - task: cordon

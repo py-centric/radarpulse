@@ -1,0 +1,22 @@
+[Unit]
+Description=RadarPulse competitor price, tender and regulatory change radar
+Documentation=https://github.com/pycentric/radarpulse
+After=network-online.target
+Wants=network-online.target
+
+[Container]
+ContainerName=radarpulse
+Image=localhost/radarpulse:latest
+Exec=granian --interface asgi --host 0.0.0.0 --port 8000 radarpulse.api.app:app
+User=10001
+WorkingDirectory=/app
+Environment=PYC_DB_PATH=/data/radarpulse.sqlite3
+MemoryMax=1024M
+Restart=on-failure
+
+[Service]
+Restart=on-failure
+MemoryMax=1024M
+
+[Install]
+WantedBy=multi-user.target

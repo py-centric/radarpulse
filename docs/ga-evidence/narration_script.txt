@@ -1,0 +1,5 @@
+NARRATOR: Welcome to RadarPulse, the enterprise open-source and technology intelligence radar built for Fortune 500 governance.
+NARRATOR: Across concentric Adopt, Trial, Assess, and Hold rings, architects inspect every technology blip, license posture, and CVE reachability score in real time.
+NARRATOR: The compliance matrix enforces OSI permissive gates, automatically flagging AGPL, BSL, and reachable vulnerabilities before they enter production.
+NARRATOR: Live drift signals and sovereign evaluations persist tamper-evident SHA-256 receipts to SQLite WAL, while executive Board and ADR packs export in Markdown, JSON, and CSV.
+NARRATOR: With sub-500 millisecond POPIA erasure verification, Obsidian Dark, Daylight Ivory, and High-Contrast AAA themes, RadarPulse is ready for general availability.

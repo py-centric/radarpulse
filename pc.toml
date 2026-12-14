@@ -1,0 +1,40 @@
+# PyCentric Venture Manifest (Open-Core OSI Permissive)
+[workspace]
+name = "radarpulse"
+proprietary = false
+visibility = "public"
+allow_forking = true
+
+[toolchain]
+uv = ">=0.4.0"
+task = ">=3.38.0"
+python = ">=3.12"
+git = ">=2.30.0"
+
+[project]
+name = "radarpulse"
+version = "1.0.0"
+license = "MIT"
+layer = "L3"
+engagement_tier = "internal"
+license_posture = "osi-permissive"
+kind = "service"
+language = "python"
+description = "RadarPulse: Stealth Competitor Price, Tender and Regulatory Change-Radar"
+tags = ["layer3", "open-core", "wave-1", "litestar", "react19-m3e", "threejs"]
+
+[surfaces.ui]
+status = "required"
+target = "react19-vite-m3e"
+
+[surfaces.tui]
+status = "none"
+target = "none"
+
+[surfaces.cli]
+status = "required"
+target = "python-typer"
+
+[surfaces.mcp]
+status = "required"
+target = "fastmcp-oci"

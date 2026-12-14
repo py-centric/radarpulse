@@ -1,0 +1,8 @@
+# Tea E2E Contract for RadarPulse
+GET /health
+ASSERT status == 200
+ASSERT json.service == "radarpulse"
+
+GET /v1/pricing
+ASSERT status == 200
+ASSERT json.monthly_zar_cents == 620000

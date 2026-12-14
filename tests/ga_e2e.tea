@@ -1,0 +1,94 @@
+# RadarPulse GA End-to-End Contract Suite (:8000)
+# Run: NO_PROXY=127.0.0.1,localhost TEA_ALLOW_LOOPBACK=true tea run --parser local --no-cache tests/ga_e2e.tea
+
+# Test: RadarPulse Enterprise OSS & Tech Radar GA Control Plane (:8000)
+Verifies health probes, Prometheus metrics, React 19 SPA shell, multi-tenant organizations, Tech Radar blips, CVE and License Posture compliance matrix, ecosystem drift signals, Board/ADR exports, idempotent SHA-256 evaluations, and POPIA retention/erasure SLA.
+
+## Step 1: Health endpoint
+GET http://127.0.0.1:8000/health
+Expect: 200
+
+## Step 2: Liveness probe
+GET http://127.0.0.1:8000/health/liveness
+Expect: 200
+
+## Step 3: Readiness probe
+GET http://127.0.0.1:8000/health/readiness
+Expect: 200
+
+## Step 4: Dependency health probe
+GET http://127.0.0.1:8000/health/dependencies
+Expect: 200
+
+## Step 5: Prometheus metrics
+GET http://127.0.0.1:8000/metrics
+Expect: 200
+
+## Step 6: Built React 19 Web Shell
+GET http://127.0.0.1:8000/
+Expect: 200
+
+## Step 7: Multi-tenant organizations catalog
+GET http://127.0.0.1:8000/v1/organizations
+Expect: 200
+
+## Step 8: Tech Radar blips catalog
+GET http://127.0.0.1:8000/v1/radar/blips?org_id=ent-global-core
+Expect: 200
+
+## Step 9: Filtered Adopt ring blips
+GET http://127.0.0.1:8000/v1/radar/blips?org_id=ent-global-core&ring=adopt
+Expect: 200
+
+## Step 10: CVE and License Posture compliance matrix
+GET http://127.0.0.1:8000/v1/radar/compliance?org_id=ent-global-core
+Expect: 200
+
+## Step 11: Ecosystem drift signals feed
+GET http://127.0.0.1:8000/v1/radar/signals?org_id=ent-global-core
+Expect: 200
+
+## Step 12: Acknowledge critical drift signal
+POST http://127.0.0.1:8000/v1/radar/signals/sig-2026-001/ack
+Expect: 200
+
+## Step 13: Export Board and ADR report (Markdown)
+GET http://127.0.0.1:8000/v1/radar/export?format=markdown&org_id=ent-global-core
+Expect: 200
+
+## Step 14: Export Board and ADR report (JSON)
+GET http://127.0.0.1:8000/v1/radar/export?format=json&org_id=ent-global-core
+Expect: 200
+
+## Step 15: Export Board and ADR report (CSV)
+GET http://127.0.0.1:8000/v1/radar/export?format=csv&org_id=ent-global-core
+Expect: 200
+
+## Step 16: Commercial pricing tier (integer ZAR cents)
+GET http://127.0.0.1:8000/v1/pricing
+Expect: 200
+
+## Step 17: POPIA retention policy
+GET http://127.0.0.1:8000/v1/popia/retention
+Expect: 200
+
+## Step 18: Missing Idempotency-Key returns RFC 7807 400
+POST http://127.0.0.1:8000/v1/evaluate
+Header: Content-Type: application/json
+---
+{"workspace_id": "ent-global-core", "target_ref": "https://registry.pycentric.co.za/litestar", "quantity": 2}
+---
+Expect: 400
+
+## Step 19: Valid Idempotency-Key persists SQLite WAL receipt (201)
+POST http://127.0.0.1:8000/v1/evaluate
+Header: Content-Type: application/json
+Header: Idempotency-Key: tea-ga-e2e-001
+---
+{"workspace_id": "ent-global-core", "target_ref": "https://registry.pycentric.co.za/litestar", "quantity": 2}
+---
+Expect: 201
+
+## Step 20: List recent SHA-256 receipts
+GET http://127.0.0.1:8000/v1/receipts
+Expect: 200

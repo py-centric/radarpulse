@@ -1,0 +1,6 @@
+[sandbox]
+profile = "python-service"
+network_mode = "allowlist"
+allow_domains = ["127.0.0.1", "localhost"]
+read_only_root = true
+service = "radarpulse"
