@@ -62,6 +62,9 @@ export function App() {
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
+    document
+      .querySelector('meta[name="color-scheme"]')
+      ?.setAttribute("content", theme === "ivory" ? "light" : "dark");
   }, [theme]);
 
   const cycleTheme = useCallback(() => {
